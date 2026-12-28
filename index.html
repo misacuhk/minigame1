@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>香港南亞裔見面用語配對小遊戲 | South Asian Greetings Match Mini-Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-paper: #F7F2E8;
+      --bg-panel: rgba(255, 252, 246, 0.92);
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EFE7DA;
+      --ink-primary: #2B2520;
+      --ink-secondary: #6F655B;
+      --border-hairline: #E2D5C3;
+      --border-gold: #D4B475;
+
+      --accent-terracotta: #C86D51;
+      --accent-saffron: #C9963B;
+      --accent-emerald: #2F7A68;
+      --accent-indigo: #3B5B6E;
+      --accent-plum: #7D5567;
+
+      --shadow-soft: 0 8px 22px -6px rgba(66, 51, 34, 0.08);
+      --shadow-hover: 0 14px 30px -8px rgba(66, 51, 34, 0.15);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.72), rgba(247, 242, 232, 0.95) 70%),
+        radial-gradient(#D9CBB6 0.7px, transparent 0.7px);
+      background-size: 100% 100%, 22px 22px;
+      color: var(--ink-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-mandala {
+      position: fixed;
+      top: -150px;
+      right: -160px;
+      width: 540px;
+      height: 540px;
+      opacity: 0.16;
+      pointer-events: none;
+      z-index: 0;
+      animation: slowSpin 110s linear infinite;
+    }
+
+    .bg-mandala--left {
+      top: auto;
+      bottom: -170px;
+      left: -170px;
+      right: auto;
+      width: 560px;
+      height: 560px;
+      opacity: 0.14;
+      animation: slowSpinReverse 130s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes slowSpinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .lang-switcher {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      z-index: 850;
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 252, 247, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: var(--shadow-soft);
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .lang-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, #3A322B, #231E1A);
+      color: #FAF6EE;
+    }
+
+    header {
+      width: 100%;
+      max-width: 1040px;
+      padding: 56px 20px 14px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-emblem {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 8px;
+      filter: drop-shadow(0 4px 10px rgba(200, 109, 81, 0.16));
+    }
+
+    .badge {
+      display: inline-block;
+      color: #8A5A2B;
+      border: 1px solid var(--border-gold);
+      background: linear-gradient(180deg, #FFFDF8, #F7EFE0);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 18px;
+      border-radius: 30px;
+      letter-spacing: 0.9px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(138, 90, 43, 0.08);
+    }
+
+    .title-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 4px 0 16px;
+    }
+
+    .title-ornament::before,
+    .title-ornament::after {
+      content: "";
+      flex: 0 1 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-gold), transparent);
+    }
+
+    h1 {
+      font-family: "Noto Serif TC", serif;
+      margin: 0;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: 1.2px;
+      line-height: 1.3;
+    }
+
+    .stats-bar {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      background: rgba(255, 252, 247, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 9px 24px;
+      border-radius: 50px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .stat-item {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-value {
+      color: var(--ink-primary);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.95rem;
+    }
+
+    .divider-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--border-gold);
+    }
+
+    .sound-btn {
+      background: linear-gradient(180deg, #FFFDF9, #F4ECE0);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 4px 13px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sound-btn:hover {
+      background: #EFE4D2;
+      border-color: var(--accent-saffron);
+    }
+
+    main {
+      width: 100%;
+      max-width: 1040px;
+      padding: 10px 20px 48px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+
+    .instruction-tip {
+      text-align: center;
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+      background: linear-gradient(180deg, rgba(255, 253, 248, 0.95), rgba(248, 241, 229, 0.92));
+      padding: 11px 20px;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 4px 14px -6px rgba(66, 51, 34, 0.08);
+      line-height: 1.55;
+    }
+
+    .instruction-tip strong {
+      color: var(--accent-terracotta);
+      font-weight: 700;
+    }
+
+    .game-board {
+      display: grid;
+      grid-template-columns: 1.06fr 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .board-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-radius: 22px;
+      padding: 18px 18px 20px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+
+    @media (max-width: 780px) {
+      .game-board {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      header { padding-top: 66px; }
+      h1 { font-size: 1.48rem; }
+      .title-ornament::before,
+      .title-ornament::after { flex: 0 1 36px; }
+      .stats-bar { gap: 12px; padding: 8px 16px; }
+    }
+
+    .column-header {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ink-primary);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .column-header-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .column-header span.en-sub {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .greeting-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 15px 18px;
+      box-shadow: 0 4px 14px -4px rgba(66, 51, 34, 0.07);
+      border: 1px solid var(--border-hairline);
+      cursor: grab;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      touch-action: none;
+    }
+
+    .greeting-card:hover:not(.matched) {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-gold);
+    }
+
+    .greeting-card.selected {
+      border: 1.5px solid var(--accent-saffron);
+      background: linear-gradient(180deg, #FFFDF6, #FDF6E4);
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 3px rgba(201, 150, 59, 0.18), var(--shadow-hover);
+    }
+
+    .greeting-card.dragging {
+      opacity: 0.45;
+      cursor: grabbing;
+    }
+
+    .greeting-card.matched {
+      background: linear-gradient(180deg, #F8FCFA, #EEF7F3);
+      border: 1.5px solid rgba(47, 122, 104, 0.55);
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .greeting-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .greeting-main {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .greeting-art {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #FCF9F2;
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85), 0 3px 8px rgba(66, 51, 34, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .greeting-card:hover:not(.matched) .greeting-art {
+      transform: scale(1.06);
+      border-color: var(--border-gold);
+    }
+
+    .greeting-card.matched .greeting-art {
+      border-color: rgba(47, 122, 104, 0.45);
+    }
+
+    .greeting-word {
+      font-family: "Cormorant Garamond", "Noto Serif TC", serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: 0.2px;
+      line-height: 1.1;
+    }
+
+    .greeting-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(180deg, #FFFDF9, #F6EFE3);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .speak-btn:hover {
+      background: #FFF;
+      border-color: var(--accent-saffron);
+      color: #8A5A2B;
+    }
+
+    .speak-btn.speaking {
+      background: rgba(200, 109, 81, 0.14);
+      border-color: var(--accent-terracotta);
+      color: var(--accent-terracotta);
+      animation: pulseSpeak 1.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseSpeak {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(200, 109, 81, 0.25); }
+      50% { box-shadow: 0 0 0 5px rgba(200, 109, 81, 0); }
+    }
+
+    .greeting-status {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 20px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .greeting-card.selected .greeting-status {
+      background: linear-gradient(135deg, #D99B26, #B87B18);
+      color: #fff;
+    }
+
+    .greeting-card.matched .greeting-status {
+      background: linear-gradient(135deg, #358672, #266354);
+      color: #fff;
+    }
+
+    .matched-extra-hint {
+      margin-top: 11px;
+      padding-top: 9px;
+      border-top: 1px dashed rgba(47, 122, 104, 0.3);
+      font-size: 0.82rem;
+      color: var(--accent-emerald);
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .group-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 4px 14px -4px rgba(66, 51, 34, 0.06);
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .group-card:hover {
+      border-color: var(--border-gold);
+      background-color: #FFFFFF;
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-1px);
+    }
+
+    .group-card.drag-over {
+      border: 1.5px solid var(--accent-saffron);
+      background-color: #FFF9EC;
+      transform: scale(1.015);
+      box-shadow: 0 0 0 3px rgba(201, 150, 59, 0.18);
+    }
+
+    .group-card.has-match {
+      border: 1.5px solid rgba(47, 122, 104, 0.55);
+      background: linear-gradient(180deg, #FFFFFF, #F4FAF7);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .group-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .group-arch-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #FCF9F2;
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 2px 7px rgba(66, 51, 34, 0.08);
+    }
+
+    .group-arch-badge svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .group-names {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .group-zh {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .group-en {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 0.98rem;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .group-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-left: 66px;
+    }
+
+    .matched-tag {
+      background: #E6F3EE;
+      color: var(--accent-emerald);
+      border: 1px solid rgba(47, 122, 104, 0.3);
+      font-family: "Cormorant Garamond", "Noto Sans TC", serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 2px 12px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .shake {
+      animation: shake 0.38s ease-in-out;
+      border-color: var(--accent-terracotta) !important;
+      background-color: #FDF5F3 !important;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--ink-primary);
+      color: #FAF7F2;
+      padding: 11px 22px;
+      border-radius: 30px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 28px rgba(35, 32, 30, 0.25);
+      z-index: 900;
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 37, 32, 0.48);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      background: linear-gradient(180deg, #FFFDF8, #F6F0E4);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 32px 28px;
+      box-shadow: 0 24px 60px rgba(35, 32, 30, 0.24);
+      border: 1px solid var(--border-gold);
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-art-wrap {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 12px;
+      background: #FFF;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .modal-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-family: "Cormorant Garamond", "Noto Serif TC", serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .modal-subtitle {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      margin-bottom: 18px;
+    }
+
+    .culture-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 16px 18px;
+      text-align: left;
+      margin-bottom: 14px;
+      line-height: 1.65;
+      font-size: 0.94rem;
+      color: var(--ink-primary);
+    }
+
+    .multi-group-alert {
+      background: rgba(47, 122, 104, 0.09);
+      border-left: 3px solid var(--accent-emerald);
+      border-radius: 8px;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.86rem;
+      color: var(--accent-emerald);
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #3A322B, #231E1A);
+      color: #FAF7F2;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 28px;
+      font-size: 0.98rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    .primary-btn:hover {
+      background: linear-gradient(135deg, #4B4138, #2F2823);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+    }
+
+    .summary-subtitle {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      margin: 4px 0 8px;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .summary-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .summary-box .label {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+    }
+
+    .summary-box .val {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--accent-terracotta);
+      margin-top: 2px;
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 22px;
+      font-size: 0.85rem;
+      text-align: left;
+      background: #FFFFFF;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .summary-table th {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .summary-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    .summary-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .touch-ghost {
+      position: fixed;
+      pointer-events: none;
+      z-index: 2000;
+      background: #FFFFFF;
+      border: 1.5px solid var(--accent-saffron);
+      border-radius: 14px;
+      padding: 10px 18px;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--ink-primary);
+      box-shadow: 0 14px 30px rgba(35, 32, 30, 0.18);
+      transform: translate(-50%, -50%) scale(1.04);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="lang-switcher" aria-label="Language switcher">
+    <button type="button" class="lang-btn active" id="lang-zh" data-lang="zh">中文</button>
+    <button type="button" class="lang-btn" id="lang-en" data-lang="en">English</button>
+  </nav>
+
+  <svg class="bg-mandala" viewBox="0 0 220 220" fill="none" stroke="#C89B54" stroke-width="0.7">
+    <circle cx="110" cy="110" r="102" stroke-dasharray="2 4"/>
+    <circle cx="110" cy="110" r="84"/>
+    <circle cx="110" cy="110" r="62" stroke-dasharray="5 3"/>
+    <circle cx="110" cy="110" r="36"/>
+    <g transform="translate(110,110)">
+      <path d="M0,-102 Q24,-52 0,0 Q-24,-52 0,-102 Z" fill="rgba(200,155,84,0.06)"/>
+      <path d="M0,-102 Q24,-52 0,0 Q-24,-52 0,-102 Z" transform="rotate(45)" fill="rgba(200,155,84,0.06)"/>
+      <path d="M0,-102 Q24,-52 0,0 Q-24,-52 0,-102 Z" transform="rotate(90)" fill="rgba(200,155,84,0.06)"/>
+      <path d="M0,-102 Q24,-52 0,0 Q-24,-52 0,-102 Z" transform="rotate(135)" fill="rgba(200,155,84,0.06)"/>
+      <path d="M0,-102 Q24,-52 0,0 Q-24,-52 0,-102 Z" transform="rotate(180)" fill="rgba(200,155,84,0.06)"/>
+      <path d="M0,-102 Q24,-52 0,0 Q-24,-52 0,-102 Z" transform="rotate(225)" fill="rgba(200,155,84,0.06)"/>
+      <path d="M0,-102 Q24,-52 0,0 Q-24,-52 0,-102 Z" transform="rotate(270)" fill="rgba(200,155,84,0.06)"/>
+      <path d="M0,-102 Q24,-52 0,0 Q-24,-52 0,-102 Z" transform="rotate(315)" fill="rgba(200,155,84,0.06)"/>
+    </g>
+  </svg>
+
+  <svg class="bg-mandala bg-mandala--left" viewBox="0 0 220 220" fill="none" stroke="#C89B54" stroke-width="0.7">
+    <circle cx="110" cy="110" r="102" stroke-dasharray="2 4"/>
+    <circle cx="110" cy="110" r="84"/>
+    <circle cx="110" cy="110" r="62" stroke-dasharray="5 3"/>
+    <circle cx="110" cy="110" r="36"/>
+    <g transform="translate(110,110)">
+      <path d="M0,-102 Q24,-52 0,0 Q-24,-52 0,-102 Z" fill="rgba(200,155,84,0.05)"/>
+      <path d="M0,-102 Q24,-52 0,0 Q-24,-52 0,-102 Z" transform="rotate(45)" fill="rgba(200,155,84,0.05)"/>
+      <path d="M0,-102 Q24,-52 0,0 Q-24,-52 0,-102 Z" transform="rotate(90)" fill="rgba(200,155,84,0.05)"/>
+      <path d="M0,-102 Q24,-52 0,0 Q-24,-52 0,-102 Z" transform="rotate(135)" fill="rgba(200,155,84,0.05)"/>
+      <path d="M0,-102 Q24,-52 0,0 Q-24,-52 0,-102 Z" transform="rotate(180)" fill="rgba(200,155,84,0.05)"/>
+      <path d="M0,-102 Q24,-52 0,0 Q-24,-52 0,-102 Z" transform="rotate(225)" fill="rgba(200,155,84,0.05)"/>
+      <path d="M0,-102 Q24,-52 0,0 Q-24,-52 0,-102 Z" transform="rotate(270)" fill="rgba(200,155,84,0.05)"/>
+      <path d="M0,-102 Q24,-52 0,0 Q-24,-52 0,-102 Z" transform="rotate(315)" fill="rgba(200,155,84,0.05)"/>
+    </g>
+  </svg>
+
+  <header>
+    <div class="header-emblem">
+      <svg viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="20" fill="#FCF6EA" stroke="#D4B475" stroke-width="1.2"/>
+        <path d="M24 10.5L26.2 15.8L31.5 18L26.2 20.2L24 25.5L21.8 20.2L16.5 18L21.8 15.8Z" fill="#DF7C48" fill-opacity="0.25" stroke="#C86D51" stroke-width="1.2"/>
+        <path d="M14.5 31.5C14.5 26.8 18.6 24 24 24C29.4 24 33.5 26.8 33.5 31.5" stroke="#2F7A68" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="24" cy="31.5" r="2.2" fill="#C9963B"/>
+      </svg>
+    </div>
+
+    <div class="badge" id="badge-text">Multiculturalism in Action Project • 多元文化行動計劃</div>
+
+    <div class="title-ornament">
+      <h1 id="page-title">香港南亞裔見面用語配對小遊戲</h1>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-item"><span id="label-progress">進度</span> <span class="stat-value" id="progress-text">0 / 4</span></div>
+      <span class="divider-dot"></span>
+      <div class="stat-item"><span id="label-timer">時間</span> <span class="stat-value" id="timer-text">00:00</span></div>
+      <span class="divider-dot"></span>
+      <div class="stat-item"><span id="label-accuracy">準確率</span> <span class="stat-value" id="accuracy-text">100%</span></div>
+      <button class="sound-btn" id="sound-toggle" aria-label="切換音效">音效開</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="instruction-tip" id="instruction-tip">
+      可先按「<strong>🔊 聽發音</strong>」聆聽問候語，再點選或拖曳左側卡片配對至右側對應的「香港南亞族群」。部分問候語適用於多個社群，配對到<strong>其中一個</strong>即算完成。
+    </div>
+
+    <div class="game-board">
+      <section class="board-panel">
+        <div class="column-header">
+          <div class="column-header-left">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 4.5C9.5 8.5 9.5 13 12 17.5C14.5 13 14.5 8.5 12 4.5Z" fill="#DF7C48" fill-opacity="0.22" stroke="#C86D51" stroke-width="1.3"/>
+              <path d="M7.5 17.5C7.5 14.8 9.6 13.5 12 13.5C14.4 13.5 16.5 14.8 16.5 17.5" stroke="#C9963B" stroke-width="1.3" stroke-linecap="round"/>
+              <circle cx="12" cy="19.5" r="1.2" fill="#2F7A68"/>
+            </svg>
+            <span id="col-greetings-title">見面用語</span>
+          </div>
+          <span class="en-sub" id="col-greetings-sub">Greetings</span>
+        </div>
+        <div class="card-list" id="greetings-container"></div>
+      </section>
+
+      <section class="board-panel">
+        <div class="column-header">
+          <div class="column-header-left">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="7.5" stroke="#C9963B" stroke-width="1.2"/>
+              <polygon points="12,5.5 13.8,10.2 18.5,12 13.8,13.8 12,18.5 10.2,13.8 5.5,12 10.2,10.2" fill="#2F7A68" fill-opacity="0.18" stroke="#2F7A68" stroke-width="1.2"/>
+              <circle cx="12" cy="12" r="1.8" fill="#C86D51"/>
+            </svg>
+            <span id="col-groups-title">香港南亞族群</span>
+          </div>
+          <span class="en-sub" id="col-groups-sub">Communities in HK</span>
+        </div>
+        <div class="card-list" id="groups-container"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast-msg">配對不正確，再試一次</div>
+
+  <div class="modal-backdrop" id="knowledge-modal">
+    <div class="modal-card">
+      <div class="modal-art-wrap" id="km-art"></div>
+      <div class="modal-title-row">
+        <h2 class="modal-title" id="km-greeting">Namaste!</h2>
+        <button class="speak-btn" id="km-speak-btn" type="button" aria-label="朗讀此問候語">🔊 朗讀問候語</button>
+      </div>
+      <div class="modal-subtitle" id="km-matched-group">成功配對：B. 印度裔 Indians</div>
+      <div class="culture-box" id="km-description"></div>
+      <div class="multi-group-alert" id="km-applicable"></div>
+      <button class="primary-btn" id="km-continue-btn">繼續配對</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="summary-modal">
+    <div class="modal-card" style="max-width: 580px;">
+      <div class="modal-art-wrap">
+        <svg width="64" height="64" viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="38" fill="#FCF6EA"/>
+          <circle cx="40" cy="40" r="28" stroke="#D4B475" stroke-width="1.1" stroke-dasharray="2.5 2.5"/>
+          <polygon points="40,14 45.8,31.2 64,34 49.5,45.2 53.8,63 40,53 26.2,63 30.5,45.2 16,34 34.2,31.2" fill="#DF7C48" fill-opacity="0.18" stroke="#B65B33" stroke-width="1.35" stroke-linejoin="round"/>
+          <path d="M40 23L43.2 35.8L56 39L43.2 42.2L40 55L36.8 42.2L24 39L36.8 35.8Z" fill="#5D9A8C" fill-opacity="0.28" stroke="#2F7A68" stroke-width="1.1"/>
+          <circle cx="40" cy="40" r="4.8" fill="#C9963B"/>
+        </svg>
+      </div>
+      <h2 class="modal-title" id="summary-title" style="font-family: 'Noto Serif TC', serif; font-size: 1.5rem;">完成所有文化配對</h2>
+      <p class="summary-subtitle" id="summary-subtitle">你已掌握香港主要南亞裔社群的見面禮儀</p>
+
+      <div class="summary-stats">
+        <div class="summary-box">
+          <div class="label" id="final-time-label">總耗時 Total Time</div>
+          <div class="val" id="final-time">00:00</div>
+        </div>
+        <div class="summary-box">
+          <div class="label" id="final-accuracy-label">配對準確率 Accuracy</div>
+          <div class="val" id="final-accuracy">100%</div>
+        </div>
+      </div>
+
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th style="width: 28%;" id="th-greeting">見面用語</th>
+            <th style="width: 34%;" id="th-group">適用香港南亞族群</th>
+            <th style="width: 38%;" id="th-meaning">文化涵義</th>
+          </tr>
+        </thead>
+        <tbody id="summary-tbody"></tbody>
+      </table>
+
+      <button class="primary-btn" id="restart-btn">重新體驗</button>
+    </div>
+  </div>
+
+  <script>
+    // ================= 1. 文化語意化 SVG 圖示庫（僅替換圖示） =================
+    // g1: Namaste! — 雙手合十（Anjali Mudra）與金色光暈
+    const SVG_NAMASTE_HANDS = `
+      <svg viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="38" fill="#FCF6EA"/>
+        <circle cx="40" cy="36" r="21" stroke="#D4B475" stroke-width="1" stroke-dasharray="2.5 3"/>
+        <path d="M40 16L41.8 21.5L40 24.5L38.2 21.5Z" fill="#C9963B"/>
+        <path d="M40 27C36.5 33 33.5 42 32 54L40 61L48 54C46.5 42 43.5 33 40 27Z" fill="#DF7C48" fill-opacity="0.22" stroke="#B65B33" stroke-width="1.45" stroke-linejoin="round"/>
+        <path d="M40 27V61" stroke="#B65B33" stroke-width="1.35" stroke-linecap="round"/>
+        <path d="M35.5 46C31.5 48 26.5 52.5 24 58.5C29 59.5 34.5 58.5 39.5 57" stroke="#5D9A8C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M44.5 46C48.5 48 53.5 52.5 56 58.5C51 59.5 45.5 58.5 40.5 57" stroke="#5D9A8C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="40" cy="64.5" r="2.2" fill="#C9963B"/>
+      </svg>
+    `;
+
+    // g2: Nomoshkar! — 孟加拉傳統 Alpona 紋樣與蓮花軸線
+    const SVG_ALPONA_LOTUS = `
+      <svg viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="38" fill="#FCF6EA"/>
+        <circle cx="40" cy="40" r="26" stroke="#B65B33" stroke-width="1.1" stroke-dasharray="3.5 2.5"/>
+        <path d="M40 16C45.5 25 45.5 36 40 46C34.5 36 34.5 25 40 16Z" fill="#DF7C48" fill-opacity="0.25" stroke="#B65B33" stroke-width="1.35"/>
+        <path d="M21 38C28 36 35 40 40 49C32 50 24 46 21 38Z" fill="#5D9A8C" fill-opacity="0.28" stroke="#2F7A68" stroke-width="1.3"/>
+        <path d="M59 38C52 36 45 40 40 49C48 50 56 46 59 38Z" fill="#5D9A8C" fill-opacity="0.28" stroke="#2F7A68" stroke-width="1.3"/>
+        <path d="M26 57C32 53 38 53 40 58C42 53 48 53 54 57" stroke="#C9963B" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="40" cy="40" r="3.5" fill="#C9963B"/>
+        <circle cx="40" cy="14.5" r="1.8" fill="#B65B33"/>
+        <circle cx="40" cy="65.5" r="1.8" fill="#B65B33"/>
+      </svg>
+    `;
+
+    // g3: Ayubowan! — 斯里蘭卡菩提葉與長壽祝福輪廓
+    const SVG_BODHI_BLESSING = `
+      <svg viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="38" fill="#FCF6EA"/>
+        <path d="M40 16C52 24 58 38 48 52C44 57.5 41.5 60 40 64C38.5 60 36 57.5 32 52C22 38 28 24 40 16Z" fill="#5D9A8C" fill-opacity="0.22" stroke="#2F7A68" stroke-width="1.45" stroke-linejoin="round"/>
+        <path d="M40 18V64" stroke="#2F7A68" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M40 33L31 28M40 41L30 38M40 49L33 48" stroke="#C9963B" stroke-width="1.15" stroke-linecap="round"/>
+        <path d="M40 33L49 28M40 41L50 38M40 49L47 48" stroke="#C9963B" stroke-width="1.15" stroke-linecap="round"/>
+        <circle cx="40" cy="24.5" r="2.6" fill="#DF7C48"/>
+      </svg>
+    `;
+
+    // g4: Assalamu Alaikum! — 八芒伊斯蘭幾何星與和平拱門
+    const SVG_ISLAMIC_PEACE_STAR = `
+      <svg viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="38" fill="#FCF6EA"/>
+        <path d="M23 58V35C23 25.5 30.6 18 40 18C49.4 18 57 25.5 57 35V58" stroke="#D4B475" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
+        <rect x="26.5" y="26.5" width="27" height="27" rx="2" stroke="#2F7A68" stroke-width="1.35"/>
+        <rect x="26.5" y="26.5" width="27" height="27" rx="2" transform="rotate(45 40 40)" fill="#DF7C48" fill-opacity="0.16" stroke="#B65B33" stroke-width="1.35"/>
+        <circle cx="40" cy="40" r="7.5" fill="#FCF6EA" stroke="#C9963B" stroke-width="1.3"/>
+        <circle cx="40" cy="40" r="2.8" fill="#2F7A68"/>
+      </svg>
+    `;
+
+    const ILLUSTRATIONS = {
+      g1: SVG_NAMASTE_HANDS,
+      g2: SVG_ALPONA_LOTUS,
+      g3: SVG_BODHI_BLESSING,
+      g4: SVG_ISLAMIC_PEACE_STAR
+    };
+
+    // A: 斯里蘭卡裔 — 菩提葉與珍珠圓環
+    const SVG_GROUP_SRI_LANKA = `
+      <svg viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="38" fill="#FCF6EA"/>
+        <circle cx="40" cy="40" r="27" stroke="#C9963B" stroke-width="1.1" stroke-dasharray="2 3.2"/>
+        <path d="M40 18C50 26 54 39 45 51C42.5 54.5 41 57 40 61C39 57 37.5 54.5 35 51C26 39 30 26 40 18Z" fill="#5D9A8C" fill-opacity="0.28" stroke="#2F7A68" stroke-width="1.4"/>
+        <path d="M40 20V60" stroke="#2F7A68" stroke-width="1.2"/>
+        <circle cx="40" cy="36" r="3.5" fill="#DF7C48"/>
+      </svg>
+    `;
+
+    // B: 印度裔 — 萬壽菊與神聖幾何徽章
+    const SVG_GROUP_INDIA = `
+      <svg viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="38" fill="#FCF6EA"/>
+        <g transform="translate(40,40)">
+          <path d="M0,-24 C5,-18 5,-11 0,-7 C-5,-11 -5,-18 0,-24Z" fill="#E58947" stroke="#9E4B20" stroke-width="0.9"/>
+          <path d="M0,-24 C5,-18 5,-11 0,-7 C-5,-11 -5,-18 0,-24Z" transform="rotate(45)" fill="#DF7C48" stroke="#9E4B20" stroke-width="0.9"/>
+          <path d="M0,-24 C5,-18 5,-11 0,-7 C-5,-11 -5,-18 0,-24Z" transform="rotate(90)" fill="#E58947" stroke="#9E4B20" stroke-width="0.9"/>
+          <path d="M0,-24 C5,-18 5,-11 0,-7 C-5,-11 -5,-18 0,-24Z" transform="rotate(135)" fill="#DF7C48" stroke="#9E4B20" stroke-width="0.9"/>
+          <path d="M0,-24 C5,-18 5,-11 0,-7 C-5,-11 -5,-18 0,-24Z" transform="rotate(180)" fill="#E58947" stroke="#9E4B20" stroke-width="0.9"/>
+          <path d="M0,-24 C5,-18 5,-11 0,-7 C-5,-11 -5,-18 0,-24Z" transform="rotate(225)" fill="#DF7C48" stroke="#9E4B20" stroke-width="0.9"/>
+          <path d="M0,-24 C5,-18 5,-11 0,-7 C-5,-11 -5,-18 0,-24Z" transform="rotate(270)" fill="#E58947" stroke="#9E4B20" stroke-width="0.9"/>
+          <path d="M0,-24 C5,-18 5,-11 0,-7 C-5,-11 -5,-18 0,-24Z" transform="rotate(315)" fill="#DF7C48" stroke="#9E4B20" stroke-width="0.9"/>
+          <circle r="11" fill="#C9642B" stroke="#8F431B" stroke-width="1"/>
+          <circle r="5" fill="#F2C8A9"/>
+        </g>
+      </svg>
+    `;
+
+    // C: 尼泊爾裔 — 喜馬拉雅雙峰與祈願曼荼羅
+    const SVG_GROUP_NEPAL = `
+      <svg viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="38" fill="#FCF6EA"/>
+        <circle cx="40" cy="40" r="26" stroke="#5D9A8C" stroke-width="1.1"/>
+        <polygon points="18,52 34,26 45,42 53,31 63,52" fill="#DF7C48" fill-opacity="0.24" stroke="#B65B33" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M28 52L34 42L40 52M47 52L53 43L58 52" stroke="#2F7A68" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="40" cy="19" r="3.4" fill="#C9963B"/>
+      </svg>
+    `;
+
+    // D: 巴基斯坦裔 — 新月星芒與拱門幾何
+    const SVG_GROUP_PAKISTAN = `
+      <svg viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="38" fill="#FCF6EA"/>
+        <path d="M47 22A19 19 0 1 0 56 49A15.5 15.5 0 1 1 47 22Z" fill="#5D9A8C" fill-opacity="0.34" stroke="#2F7A68" stroke-width="1.4" stroke-linejoin="round"/>
+        <polygon points="51,28 53.2,33.5 59,34 54.5,37.8 55.8,43.5 51,40.4 46.2,43.5 47.5,37.8 43,34 48.8,33.5" fill="#C9963B" stroke="#9E4B20" stroke-width="0.9"/>
+      </svg>
+    `;
+
+    // E: 孟加拉裔 — 河畔蓮花與雙環紋飾
+    const SVG_GROUP_BANGLADESH = `
+      <svg viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="38" fill="#FCF6EA"/>
+        <circle cx="40" cy="40" r="24" stroke="#B65B33" stroke-width="1.15"/>
+        <path d="M40 20C45 29 45 38 40 48C35 38 35 29 40 20Z" fill="#DF7C48" fill-opacity="0.28" stroke="#B65B33" stroke-width="1.3"/>
+        <path d="M23 44C29 43 35 46 40 53C33 54 26 50 23 44Z" fill="#5D9A8C" fill-opacity="0.32" stroke="#2F7A68" stroke-width="1.2"/>
+        <path d="M57 44C51 43 45 46 40 53C47 54 54 50 57 44Z" fill="#5D9A8C" fill-opacity="0.32" stroke="#2F7A68" stroke-width="1.2"/>
+        <circle cx="40" cy="57" r="2.2" fill="#C9963B"/>
+      </svg>
+    `;
+
+    const GROUP_ELEMENTS = {
+      A: SVG_GROUP_SRI_LANKA,
+      B: SVG_GROUP_INDIA,
+      C: SVG_GROUP_NEPAL,
+      D: SVG_GROUP_PAKISTAN,
+      E: SVG_GROUP_BANGLADESH
+    };
+
+    // ================= 2. 雙語字典與題庫資料 =================
+    const I18N = {
+      zh: {
+        docTitle: "香港南亞裔見面用語配對小遊戲 | South Asian Greetings Match Mini-Game",
+        badge: "Multiculturalism in Action Project • 多元文化行動計劃",
+        pageTitle: "香港南亞裔見面用語配對小遊戲",
+        progressLabel: "進度",
+        timerLabel: "時間",
+        accuracyLabel: "準確率",
+        soundOn: "音效開",
+        soundOff: "音效關",
+        instruction: '可先按「<strong>🔊 聽發音</strong>」聆聽問候語，再點選或拖曳左側卡片配對至右側對應的「香港南亞族群」。部分問候語適用於多個社群，配對到<strong>其中一個</strong>即算完成。',
+        colGreetings: "見面用語",
+        colGreetingsSub: "Greetings",
+        colGroups: "香港南亞族群",
+        colGroupsSub: "Communities in HK",
+        statusMatch: "點選配對",
+        statusMatched: "已配對",
+        statusSelected: "請選右側 →",
+        listenBtn: "🔊 聽發音",
+        speakingBtn: "🔊 朗讀中…",
+        modalSpeakBtn: "🔊 朗讀問候語",
+        applicablePrefix: "適用族群：",
+        selectGreetingFirst: "請先點選左側的「見面用語」",
+        wrongMatch: (phrase, groupLabel) => `「${phrase}」不屬於 ${groupLabel}，再試一次`,
+        matchedPrefix: "成功配對：",
+        multiGroup: (others) => `<strong>多族群共通：</strong>此問候語同時也適用於「${others}」。`,
+        singleGroup: (groupLabel) => `<strong>文化專屬：</strong>此問候語主要用於「${groupLabel}」。`,
+        continueBtn: "繼續配對",
+        summaryBtn: "查看學習總結",
+        summaryTitle: "完成所有文化配對",
+        summarySubtitle: "你已掌握香港主要南亞裔社群的見面禮儀",
+        finalTimeLabel: "總耗時 Total Time",
+        finalAccuracyLabel: "配對準確率 Accuracy",
+        thGreeting: "見面用語",
+        thGroup: "適用香港南亞族群",
+        thMeaning: "文化涵義",
+        restartBtn: "重新體驗",
+        speechUnsupported: "此瀏覽器不支援語音朗讀功能",
+        speechError: "語音播放發生問題，請稍後再試"
+      },
+      en: {
+        docTitle: "South Asian Greetings Match Mini-Game | 香港南亞裔見面用語配對小遊戲",
+        badge: "Multiculturalism in Action Project",
+        pageTitle: "South Asian Greetings Match Mini-Game",
+        progressLabel: "Progress",
+        timerLabel: "Time",
+        accuracyLabel: "Accuracy",
+        soundOn: "Sound On",
+        soundOff: "Sound Off",
+        instruction: 'Tap "<strong>🔊 Listen</strong>" to hear a greeting, then tap or drag a card on the left to match its South Asian community in Hong Kong on the right. Some greetings apply to multiple groups—matching <strong>any one</strong> completes it.',
+        colGreetings: "Greetings",
+        colGreetingsSub: "見面用語",
+        colGroups: "Communities in HK",
+        colGroupsSub: "香港南亞族群",
+        statusMatch: "Tap to match",
+        statusMatched: "Matched",
+        statusSelected: "Pick right →",
+        listenBtn: "🔊 Listen",
+        speakingBtn: "🔊 Speaking…",
+        modalSpeakBtn: "🔊 Speak Greeting",
+        applicablePrefix: "Applies to: ",
+        selectGreetingFirst: "Please select a greeting on the left first",
+        wrongMatch: (phrase, groupLabel) => `"${phrase}" does not belong to ${groupLabel}. Try again!`,
+        matchedPrefix: "Matched: ",
+        multiGroup: (others) => `<strong>Shared Greeting:</strong> This greeting also applies to ${others}.`,
+        singleGroup: (groupLabel) => `<strong>Community Greeting:</strong> Primarily used by ${groupLabel}.`,
+        continueBtn: "Continue",
+        summaryBtn: "View Summary",
+        summaryTitle: "All Cultural Matches Completed",
+        summarySubtitle: "You have learned key greetings of South Asian communities in Hong Kong",
+        finalTimeLabel: "Total Time",
+        finalAccuracyLabel: "Accuracy",
+        thGreeting: "Greeting",
+        thGroup: "HK Communities",
+        thMeaning: "Cultural Meaning",
+        restartBtn: "Play Again",
+        speechUnsupported: "Speech synthesis is not supported in this browser",
+        speechError: "Unable to play audio. Please try again."
+      }
+    };
+
+    const GROUPS_DATA = [
+      { id: "A", code: "A", zh: "斯里蘭卡裔", en: "Sri Lankans" },
+      { id: "B", code: "B", zh: "印度裔", en: "Indians" },
+      { id: "C", code: "C", zh: "尼泊爾裔", en: "Nepalis" },
+      { id: "D", code: "D", zh: "巴基斯坦裔", en: "Pakistanis" },
+      { id: "E", code: "E", zh: "孟加拉裔", en: "Bangladeshis" }
+    ];
+
+    const GREETINGS_DATA = [
+      {
+        id: "g1",
+        phrase: "Namaste!",
+        speakText: "Namaste",
+        langs: ["hi-IN", "ne-NP", "en-IN"],
+        validGroups: ["B", "C"],
+        hint: {
+          zh: "印度教及尼泊爾文化常見問候語，問候時常伴隨雙手合十微鞠躬，意指「向你內在的神性致敬」。",
+          en: "A common Hindu and Nepali greeting, often paired with palms together and a slight bow, meaning \"I bow to the divine in you.\""
+        },
+        shortMeaning: {
+          zh: "印度教及尼泊爾傳統問候，意指「向你內在的神性致敬」",
+          en: "Hindu & Nepali greeting meaning \"I bow to the divine in you\""
+        }
+      },
+      {
+        id: "g2",
+        phrase: "Nomoshkar!",
+        speakText: "Nomoshkar",
+        langs: ["bn-BD", "bn-IN", "en-IN"],
+        validGroups: ["B", "E"],
+        hint: {
+          zh: "孟加拉語及印度西孟加拉邦常見的傳統問候語，展現對彼此的尊重與善意。",
+          en: "A traditional greeting in Bengali and West Bengal, India, expressing mutual respect and goodwill."
+        },
+        shortMeaning: {
+          zh: "孟加拉語及西孟加拉邦常見傳統問候語",
+          en: "Traditional greeting in Bengali & West Bengal"
+        }
+      },
+      {
+        id: "g3",
+        phrase: "Ayubowan!",
+        speakText: "Ayubowan",
+        langs: ["si-LK", "en-LK", "en-GB"],
+        validGroups: ["A"],
+        hint: {
+          zh: "斯里蘭卡僧伽羅語（Sinhala）問候語，字面意指「願你擁有長壽與健康」。",
+          en: "A Sinhala greeting from Sri Lanka that literally means \"May you live long and be well.\""
+        },
+        shortMeaning: {
+          zh: "僧伽羅語問候語，意指「願你長壽健康」",
+          en: "Sinhala greeting meaning \"May you live long and be well\""
+        }
+      },
+      {
+        id: "g4",
+        phrase: "Assalamu Alaikum!",
+        speakText: "Assalamu Alaikum",
+        langs: ["ar-SA", "ur-PK", "en-GB"],
+        validGroups: ["D"],
+        hint: {
+          zh: "阿拉伯語及伊斯蘭文化問候語，意指「願主賜你平安」，在巴基斯坦裔社群最為常用，對方通常會回以「Wa Alaikum Assalam」。",
+          en: "An Arabic and Islamic greeting meaning \"Peace be upon you,\" widely used in Pakistani communities; replies usually begin with \"Wa Alaikum Assalam.\""
+        },
+        shortMeaning: {
+          zh: "伊斯蘭文化問候語，意指「願主賜你平安」",
+          en: "Islamic greeting meaning \"Peace be upon you\""
+        }
+      }
+    ];
+
+    // ================= 3. 遊戲狀態管理 =================
+    let state = {
+      lang: "zh",
+      selectedGreetingId: null,
+      matchedMap: {},
+      attempts: 0,
+      correctCount: 0,
+      seconds: 0,
+      timerInterval: null,
+      soundEnabled: true,
+      gameStarted: false,
+      speakingId: null,
+      activeModalGreetingId: null
+    };
+
+    function t() {
+      return I18N[state.lang] || I18N.zh;
+    }
+
+    // ================= 4. Web Audio API 音效合成器 =================
+    const AudioEngine = {
+      ctx: null,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume();
+        }
+      },
+      playSelect() {
+        if (!state.soundEnabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(480, now);
+        osc.frequency.exponentialRampToValueAtTime(600, now + 0.08);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      },
+      playSuccess() {
+        if (!state.soundEnabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const notes = [523.25, 587.33, 659.25, 783.99];
+        notes.forEach((freq, idx) => {
+          const now = this.ctx.currentTime + idx * 0.08;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.46);
+        });
+      },
+      playError() {
+        if (!state.soundEnabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.linearRampToValueAtTime(175, now + 0.22);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      },
+      playFanfare() {
+        if (!state.soundEnabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((freq, i) => {
+          const now = this.ctx.currentTime + i * 0.11;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.62);
+        });
+      }
+    };
+
+    // ================= 5. 語音朗讀引擎 (Web Speech API) =================
+    const SpeechEngine = {
+      voices: [],
+      loadVoices() {
+        if ("speechSynthesis" in window) {
+          this.voices = window.speechSynthesis.getVoices();
+        }
+      },
+      findVoiceForLangs(langs) {
+        if (!this.voices.length) this.loadVoices();
+        for (const targetLang of langs) {
+          const prefix = targetLang.split("-")[0].toLowerCase();
+          const exact = this.voices.find(v => v.lang.toLowerCase() === targetLang.toLowerCase());
+          if (exact) return exact;
+          const partial = this.voices.find(v => v.lang.toLowerCase().startsWith(prefix));
+          if (partial) return partial;
+        }
+        return this.voices.find(v => v.lang.toLowerCase().startsWith("en")) || null;
+      },
+      speakGreeting(greetingId) {
+        const item = GREETINGS_DATA.find(g => g.id === greetingId);
+        if (!item) return;
+
+        if (!("speechSynthesis" in window)) {
+          showToast(t().speechUnsupported);
+          return;
+        }
+
+        if (state.speakingId === greetingId) {
+          window.speechSynthesis.cancel();
+          state.speakingId = null;
+          updateSpeakButtonsUI();
+          return;
+        }
+
+        window.speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(item.speakText);
+        const matchedVoice = this.findVoiceForLangs(item.langs);
+        if (matchedVoice) {
+          utterance.voice = matchedVoice;
+          utterance.lang = matchedVoice.lang;
+        } else {
+          utterance.lang = item.langs[0] || "en-US";
+        }
+        utterance.rate = 0.92;
+        utterance.pitch = 1.0;
+
+        utterance.onstart = () => {
+          state.speakingId = greetingId;
+          updateSpeakButtonsUI();
+        };
+
+        utterance.onend = () => {
+          if (state.speakingId === greetingId) {
+            state.speakingId = null;
+            updateSpeakButtonsUI();
+          }
+        };
+
+        utterance.onerror = () => {
+          state.speakingId = null;
+          updateSpeakButtonsUI();
+          showToast(t().speechError);
+        };
+
+        state.speakingId = greetingId;
+        updateSpeakButtonsUI();
+        window.speechSynthesis.speak(utterance);
+      }
+    };
+
+    if ("speechSynthesis" in window) {
+      SpeechEngine.loadVoices();
+      window.speechSynthesis.onvoiceschanged = () => SpeechEngine.loadVoices();
+    }
+
+    function updateSpeakButtonsUI() {
+      const dict = t();
+      document.querySelectorAll(".speak-btn[data-speak-id]").forEach(btn => {
+        const id = btn.dataset.speakId;
+        const isSpeaking = state.speakingId === id;
+        btn.classList.toggle("speaking", isSpeaking);
+        btn.textContent = isSpeaking ? dict.speakingBtn : dict.listenBtn;
+      });
+
+      const modalBtn = document.getElementById("km-speak-btn");
+      if (modalBtn && state.activeModalGreetingId) {
+        const isModalSpeaking = state.speakingId === state.activeModalGreetingId;
+        modalBtn.classList.toggle("speaking", isModalSpeaking);
+        modalBtn.textContent = isModalSpeaking ? dict.speakingBtn : dict.modalSpeakBtn;
+      }
+    }
+
+    // ================= 6. 工具函式 =================
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function getGroupLabel(groupId) {
+      const g = GROUPS_DATA.find(item => item.id === groupId);
+      if (!g) return "";
+      return state.lang === "en"
+        ? `${g.code}. ${g.en} (${g.zh})`
+        : `${g.code}. ${g.zh} ${g.en}`;
+    }
+
+    function startTimerIfNeeded() {
+      if (state.gameStarted) return;
+      state.gameStarted = true;
+      state.timerInterval = setInterval(() => {
+        state.seconds++;
+        document.getElementById("timer-text").textContent = formatTime(state.seconds);
+      }, 1000);
+    }
+
+    function updateStatsUI() {
+      const total = GREETINGS_DATA.length;
+      document.getElementById("progress-text").textContent = `${state.correctCount} / ${total}`;
+      const acc = state.attempts === 0 ? 100 : Math.round((state.correctCount / state.attempts) * 100);
+      document.getElementById("accuracy-text").textContent = `${acc}%`;
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast-msg");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2200);
+    }
+
+    // ================= 7. 語言切換與靜態文字套用 =================
+    function applyStaticLanguage() {
+      const dict = t();
+      document.documentElement.lang = state.lang === "en" ? "en" : "zh-Hant";
+      document.title = dict.docTitle;
+
+      document.getElementById("lang-zh").classList.toggle("active", state.lang === "zh");
+      document.getElementById("lang-en").classList.toggle("active", state.lang === "en");
+
+      document.getElementById("badge-text").textContent = dict.badge;
+      document.getElementById("page-title").textContent = dict.pageTitle;
+      document.getElementById("label-progress").textContent = dict.progressLabel;
+      document.getElementById("label-timer").textContent = dict.timerLabel;
+      document.getElementById("label-accuracy").textContent = dict.accuracyLabel;
+      document.getElementById("sound-toggle").textContent = state.soundEnabled ? dict.soundOn : dict.soundOff;
+      document.getElementById("instruction-tip").innerHTML = dict.instruction;
+
+      document.getElementById("col-greetings-title").textContent = dict.colGreetings;
+      document.getElementById("col-greetings-sub").textContent = dict.colGreetingsSub;
+      document.getElementById("col-groups-title").textContent = dict.colGroups;
+      document.getElementById("col-groups-sub").textContent = dict.colGroupsSub;
+
+      document.getElementById("summary-title").textContent = dict.summaryTitle;
+      document.getElementById("summary-subtitle").textContent = dict.summarySubtitle;
+      document.getElementById("final-time-label").textContent = dict.finalTimeLabel;
+      document.getElementById("final-accuracy-label").textContent = dict.finalAccuracyLabel;
+      document.getElementById("th-greeting").textContent = dict.thGreeting;
+      document.getElementById("th-group").textContent = dict.thGroup;
+      document.getElementById("th-meaning").textContent = dict.thMeaning;
+      document.getElementById("restart-btn").textContent = dict.restartBtn;
+    }
+
+    function setLanguage(newLang) {
+      if (newLang !== "zh" && newLang !== "en") return;
+      state.lang = newLang;
+      applyStaticLanguage();
+      renderBoard();
+
+      if (state.activeModalGreetingId) {
+        const greeting = GREETINGS_DATA.find(g => g.id === state.activeModalGreetingId);
+        const matchedGroupId = state.matchedMap[state.activeModalGreetingId];
+        if (greeting && matchedGroupId) {
+          showKnowledgeModal(greeting, matchedGroupId);
+        }
+      }
+
+      if (document.getElementById("summary-modal").classList.contains("active")) {
+        renderSummaryTable();
+      }
+    }
+
+    // ================= 8. 畫面渲染邏輯 =================
+    function renderBoard() {
+      const dict = t();
+      const greetingsContainer = document.getElementById("greetings-container");
+      const groupsContainer = document.getElementById("groups-container");
+      greetingsContainer.innerHTML = "";
+      groupsContainer.innerHTML = "";
+
+      GREETINGS_DATA.forEach(item => {
+        const isMatched = Boolean(state.matchedMap[item.id]);
+        const isSelected = state.selectedGreetingId === item.id;
+        const isSpeaking = state.speakingId === item.id;
+
+        const card = document.createElement("div");
+        card.className = "greeting-card";
+        card.dataset.id = item.id;
+        if (isMatched) card.classList.add("matched");
+        if (isSelected) card.classList.add("selected");
+        card.draggable = !isMatched;
+
+        let statusText = dict.statusMatch;
+        if (isMatched) statusText = dict.statusMatched;
+        else if (isSelected) statusText = dict.statusSelected;
+
+        let extraHtml = "";
+        if (isMatched) {
+          const sep = state.lang === "en" ? ", " : "、";
+          const allApplicable = item.validGroups.map(gid => getGroupLabel(gid)).join(sep);
+          extraHtml = `<div class="matched-extra-hint">${dict.applicablePrefix}${allApplicable}</div>`;
+        }
+
+        card.innerHTML = `
+          <div class="greeting-top">
+            <div class="greeting-main">
+              <div class="greeting-art">${ILLUSTRATIONS[item.id]}</div>
+              <span class="greeting-word">${item.phrase}</span>
+            </div>
+            <div class="greeting-actions">
+              <button
+                type="button"
+                class="speak-btn ${isSpeaking ? "speaking" : ""}"
+                data-speak-id="${item.id}"
+                aria-label="Speak ${item.phrase}"
+              >${isSpeaking ? dict.speakingBtn : dict.listenBtn}</button>
+              <span class="greeting-status">${statusText}</span>
+            </div>
+          </div>
+          ${extraHtml}
+        `;
+
+        const speakBtn = card.querySelector(".speak-btn");
+        speakBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          SpeechEngine.speakGreeting(item.id);
+        });
+        speakBtn.addEventListener("touchstart", (e) => e.stopPropagation(), { passive: true });
+
+        if (!isMatched) {
+          card.addEventListener("click", () => handleSelectGreeting(item.id));
+          card.addEventListener("dragstart", (e) => handleDesktopDragStart(e, item.id));
+          card.addEventListener("dragend", handleDesktopDragEnd);
+          setupTouchDrag(card, item.id);
+        }
+
+        greetingsContainer.appendChild(card);
+      });
+
+      GROUPS_DATA.forEach(group => {
+        const matchedGreetingsHere = GREETINGS_DATA.filter(
+          g => state.matchedMap[g.id] === group.id
+        );
+
+        const card = document.createElement("div");
+        card.className = "group-card";
+        card.dataset.id = group.id;
+        if (matchedGreetingsHere.length > 0) {
+          card.classList.add("has-match");
+        }
+
+        const badgesHtml = matchedGreetingsHere.length > 0
+          ? `<div class="group-badges">${matchedGreetingsHere
+              .map(g => `<span class="matched-tag">✓ ${g.phrase}</span>`)
+              .join("")}</div>`
+          : "";
+
+        const primaryName = state.lang === "en" ? group.en : group.zh;
+        const secondaryName = state.lang === "en" ? group.zh : group.en;
+
+        card.innerHTML = `
+          <div class="group-header">
+            <div class="group-arch-badge">
+              ${GROUP_ELEMENTS[group.id]}
+            </div>
+            <div class="group-names">
+              <span class="group-zh">${primaryName}</span>
+              <span class="group-en">${secondaryName}</span>
+            </div>
+          </div>
+          ${badgesHtml}
+        `;
+
+        card.addEventListener("click", () => handleSelectGroup(group.id));
+
+        card.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          card.classList.add("drag-over");
+        });
+        card.addEventListener("dragleave", () => {
+          card.classList.remove("drag-over");
+        });
+        card.addEventListener("drop", (e) => {
+          e.preventDefault();
+          card.classList.remove("drag-over");
+          const greetingId = e.dataTransfer.getData("text/plain");
+          if (greetingId) {
+            attemptMatch(greetingId, group.id);
+          }
+        });
+
+        groupsContainer.appendChild(card);
+      });
+    }
+
+    // ================= 9. 互動配對邏輯 =================
+    function handleSelectGreeting(greetingId) {
+      startTimerIfNeeded();
+      if (state.matchedMap[greetingId]) return;
+
+      AudioEngine.playSelect();
+      state.selectedGreetingId = (state.selectedGreetingId === greetingId) ? null : greetingId;
+      renderBoard();
+    }
+
+    function handleSelectGroup(groupId) {
+      startTimerIfNeeded();
+      if (!state.selectedGreetingId) {
+        showToast(t().selectGreetingFirst);
+        return;
+      }
+      attemptMatch(state.selectedGreetingId, groupId);
+    }
+
+    function attemptMatch(greetingId, groupId) {
+      if (state.matchedMap[greetingId]) return;
+      const greeting = GREETINGS_DATA.find(g => g.id === greetingId);
+      if (!greeting) return;
+
+      state.attempts++;
+      const isCorrect = greeting.validGroups.includes(groupId);
+
+      if (isCorrect) {
+        state.matchedMap[greetingId] = groupId;
+        state.selectedGreetingId = null;
+        state.correctCount++;
+        AudioEngine.playSuccess();
+        updateStatsUI();
+        renderBoard();
+        showKnowledgeModal(greeting, groupId);
+      } else {
+        AudioEngine.playError();
+        updateStatsUI();
+        const groupEl = document.querySelector(`.group-card[data-id="${groupId}"]`);
+        const greetingEl = document.querySelector(`.greeting-card[data-id="${greetingId}"]`);
+        [groupEl, greetingEl].forEach(el => {
+          if (el) {
+            el.classList.remove("shake");
+            void el.offsetWidth;
+            el.classList.add("shake");
+          }
+        });
+        showToast(t().wrongMatch(greeting.phrase, getGroupLabel(groupId)));
+      }
+    }
+
+    // ================= 10. 桌面拖曳與手機觸控拖曳支援 =================
+    function handleDesktopDragStart(e, greetingId) {
+      startTimerIfNeeded();
+      state.selectedGreetingId = greetingId;
+      e.dataTransfer.setData("text/plain", greetingId);
+      setTimeout(() => {
+        const el = document.querySelector(`.greeting-card[data-id="${greetingId}"]`);
+        if (el) el.classList.add("dragging");
+      }, 0);
+    }
+
+    function handleDesktopDragEnd() {
+      document.querySelectorAll(".greeting-card").forEach(el => el.classList.remove("dragging"));
+      document.querySelectorAll(".group-card").forEach(el => el.classList.remove("drag-over"));
+    }
+
+    function setupTouchDrag(cardEl, greetingId) {
+      let ghost = null;
+      let startX = 0, startY = 0;
+      let isDragging = false;
+
+      cardEl.addEventListener("touchstart", (e) => {
+        if (state.matchedMap[greetingId]) return;
+        const touch = e.touches[0];
+        startX = touch.clientX;
+        startY = touch.clientY;
+        isDragging = false;
+      }, { passive: true });
+
+      cardEl.addEventListener("touchmove", (e) => {
+        if (state.matchedMap[greetingId]) return;
+        const touch = e.touches[0];
+        if (!isDragging && (Math.abs(touch.clientX - startX) > 10 || Math.abs(touch.clientY - startY) > 10)) {
+          isDragging = true;
+          startTimerIfNeeded();
+          state.selectedGreetingId = greetingId;
+          cardEl.classList.add("dragging");
+
+          const greeting = GREETINGS_DATA.find(g => g.id === greetingId);
+          ghost = document.createElement("div");
+          ghost.className = "touch-ghost";
+          ghost.textContent = greeting.phrase;
+          document.body.appendChild(ghost);
+        }
+
+        if (isDragging && ghost) {
+          e.preventDefault();
+          ghost.style.left = `${touch.clientX}px`;
+          ghost.style.top = `${touch.clientY}px`;
+
+          document.querySelectorAll(".group-card").forEach(el => el.classList.remove("drag-over"));
+          const target = document.elementFromPoint(touch.clientX, touch.clientY);
+          const groupCard = target ? target.closest(".group-card") : null;
+          if (groupCard) groupCard.classList.add("drag-over");
+        }
+      }, { passive: false });
+
+      cardEl.addEventListener("touchend", (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        cardEl.classList.remove("dragging");
+        document.querySelectorAll(".group-card").forEach(el => el.classList.remove("drag-over"));
+
+        if (ghost) {
+          ghost.remove();
+          ghost = null;
+        }
+
+        const touch = e.changedTouches[0];
+        const target = document.elementFromPoint(touch.clientX, touch.clientY);
+        const groupCard = target ? target.closest(".group-card") : null;
+        if (groupCard) {
+          attemptMatch(greetingId, groupCard.dataset.id);
+        }
+      });
+    }
+
+    // ================= 11. 文化小知識與結算彈窗 =================
+    function showKnowledgeModal(greeting, matchedGroupId) {
+      const dict = t();
+      state.activeModalGreetingId = greeting.id;
+      document.getElementById("km-art").innerHTML = ILLUSTRATIONS[greeting.id];
+      document.getElementById("km-greeting").textContent = greeting.phrase;
+      document.getElementById("km-matched-group").textContent =
+        `${dict.matchedPrefix}${getGroupLabel(matchedGroupId)}`;
+      document.getElementById("km-description").textContent = greeting.hint[state.lang] || greeting.hint.zh;
+
+      const applicableBox = document.getElementById("km-applicable");
+      const sep = state.lang === "en" ? ", " : "、";
+      if (greeting.validGroups.length > 1) {
+        const otherGroups = greeting.validGroups
+          .filter(id => id !== matchedGroupId)
+          .map(id => getGroupLabel(id))
+          .join(sep);
+        applicableBox.innerHTML = dict.multiGroup(otherGroups);
+      } else {
+        applicableBox.innerHTML = dict.singleGroup(getGroupLabel(matchedGroupId));
+      }
+
+      const btn = document.getElementById("km-continue-btn");
+      const isAllDone = state.correctCount === GREETINGS_DATA.length;
+      btn.textContent = isAllDone ? dict.summaryBtn : dict.continueBtn;
+
+      updateSpeakButtonsUI();
+      document.getElementById("knowledge-modal").classList.add("active");
+    }
+
+    document.getElementById("km-speak-btn").addEventListener("click", () => {
+      if (state.activeModalGreetingId) {
+        SpeechEngine.speakGreeting(state.activeModalGreetingId);
+      }
+    });
+
+    document.getElementById("km-continue-btn").addEventListener("click", () => {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        state.speakingId = null;
+        updateSpeakButtonsUI();
+      }
+      state.activeModalGreetingId = null;
+      document.getElementById("knowledge-modal").classList.remove("active");
+      if (state.correctCount === GREETINGS_DATA.length) {
+        showSummaryModal();
+      }
+    });
+
+    function renderSummaryTable() {
+      const tbody = document.getElementById("summary-tbody");
+      tbody.innerHTML = "";
+      GREETINGS_DATA.forEach(item => {
+        const groupsText = item.validGroups.map(id => getGroupLabel(id)).join("<br>");
+        const meaningText = item.shortMeaning[state.lang] || item.shortMeaning.zh;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td style="font-family: 'Cormorant Garamond', serif; font-size: 1.05rem;"><strong>${item.phrase}</strong></td>
+          <td>${groupsText}</td>
+          <td>${meaningText}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function showSummaryModal() {
+      clearInterval(state.timerInterval);
+      AudioEngine.playFanfare();
+
+      const acc = state.attempts === 0 ? 100 : Math.round((state.correctCount / state.attempts) * 100);
+      document.getElementById("final-time").textContent = formatTime(state.seconds);
+      document.getElementById("final-accuracy").textContent = `${acc}%`;
+      renderSummaryTable();
+
+      document.getElementById("summary-modal").classList.add("active");
+    }
+
+    // ================= 12. 語言鍵、音效開關與重新開始 =================
+    document.getElementById("lang-zh").addEventListener("click", () => setLanguage("zh"));
+    document.getElementById("lang-en").addEventListener("click", () => setLanguage("en"));
+
+    document.getElementById("sound-toggle").addEventListener("click", (e) => {
+      state.soundEnabled = !state.soundEnabled;
+      e.target.textContent = state.soundEnabled ? t().soundOn : t().soundOff;
+      if (state.soundEnabled) AudioEngine.playSelect();
+    });
+
+    function resetGame() {
+      clearInterval(state.timerInterval);
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      state = {
+        lang: state.lang,
+        selectedGreetingId: null,
+        matchedMap: {},
+        attempts: 0,
+        correctCount: 0,
+        seconds: 0,
+        timerInterval: null,
+        soundEnabled: state.soundEnabled,
+        gameStarted: false,
+        speakingId: null,
+        activeModalGreetingId: null
+      };
+      document.getElementById("timer-text").textContent = "00:00";
+      document.getElementById("summary-modal").classList.remove("active");
+      document.getElementById("knowledge-modal").classList.remove("active");
+      applyStaticLanguage();
+      updateStatsUI();
+      renderBoard();
+    }
+
+    document.getElementById("restart-btn").addEventListener("click", resetGame);
+
+    applyStaticLanguage();
+    renderBoard();
+  </script>
+</body>
+</html>
